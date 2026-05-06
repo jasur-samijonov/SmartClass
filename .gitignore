@@ -1,0 +1,44 @@
+# IDE / tooling
+*.iml
+.idea/
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs (catch nested module builds too)
+**/build/
+/captures/
+
+# Local config — contains API keys, never commit
+local.properties
+
+# Signing material — never commit
+*.jks
+*.keystore
+*.key
+*.pem
+*.p12
+*.pfx
+keystore.properties
+
+# Firebase / Google config
+google-services.json
+GoogleService-Info.plist
+firebase-adminsdk*.json
+serviceAccount*.json
+
+# Env files
+.env
+.env.*
+
+# Cloud Functions
+functions/node_modules/
+functions/.runtimeconfig.json
+
+# Accidental nested copy of the project
+/SmartClass/

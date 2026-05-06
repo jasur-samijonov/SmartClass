@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Book/Education icon centered in adaptive icon safe zone -->
+    <group
+        android:translateX="27"
+        android:translateY="27">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M27,4C27,4 13.5,7 0,7L0,38C13.5,38 27,35 27,35L27,4Z"/>
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M27,4C27,4 40.5,7 54,7L54,38C40.5,38 27,35 27,35L27,4Z"/>
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M27,0L27,4M0,7L0,5C13.5,5 27,2 27,2C27,2 40.5,5 54,5L54,7"/>
+        <!-- AI sparkle -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M45,42L47,46L51,48L47,50L45,54L43,50L39,48L43,46Z"/>
+    </group>
+</vector>

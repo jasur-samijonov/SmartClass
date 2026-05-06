@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">SmartClass</string>
+    <string name="app_tagline">Intelligent Classroom Management</string>
+
+    <!-- Language Selection -->
+    <string name="language_selection_title">Choose Language</string>
+    <string name="language_selection_subtitle">Select your preferred language to continue</string>
+    <string name="lang_english">English</string>
+    <string name="lang_uzbek">O\'zbek</string>
+    <string name="lang_russian">Русский</string>
+    <string name="language_continue">Continue</string>
+
+    <!-- Auth — Login -->
+    <string name="login_title">Sign In</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Sign In</string>
+    <string name="login_no_account">Don\'t have an account? Sign Up</string>
+    <string name="login_error_empty">Please enter email and password</string>
+
+    <!-- Auth — Register -->
+    <string name="register_title">Create Account</string>
+    <string name="register_name">Full Name</string>
+    <string name="register_email">Email</string>
+    <string name="register_password">Password</string>
+    <string name="register_role_teacher">Teacher</string>
+    <string name="register_role_student">Student</string>
+    <string name="register_button">Create Account</string>
+    <string name="register_have_account">Already have an account? Sign In</string>
+
+    <!-- Home -->
+    <string name="home_my_classrooms">My Classrooms</string>
+    <string name="home_join_classroom">Join Classroom</string>
+    <string name="home_create_classroom">Create Classroom</string>
+    <string name="home_no_classrooms">No classrooms yet</string>
+    <string name="home_no_classrooms_hint_teacher">Tap + to create your first classroom</string>
+    <string name="home_no_classrooms_hint_student">Tap Join to enter a class code</string>
+    <string name="home_sign_out">Sign Out</string>
+    <string name="home_notifications">Notifications</string>
+    <string name="home_tools">Learning Tools</string>
+    <string name="home_ai_assistant">AI Assistant</string>
+    <string name="home_grammar">Grammar Checker</string>
+    <string name="home_reading">Reading</string>
+    <string name="home_speaking">Speaking</string>
+    <string name="home_writing">Writing</string>
+    <string name="home_leaderboard">Leaderboard</string>
+
+    <!-- Classroom Detail Tabs -->
+    <string name="tab_stream">Stream</string>
+    <string name="tab_classwork">Classwork</string>
+    <string name="tab_people">People</string>
+    <string name="tab_grades">Grades</string>
+    <string name="tab_lessons">Lessons</string>
+
+    <!-- Stream -->
+    <string name="stream_post_teacher">Share something with your class…</string>
+    <string name="stream_post_student">Say something to your class…</string>
+    <string name="stream_post_button">Post</string>
+
+    <!-- Classwork -->
+    <string name="classwork_no_items">No classwork yet</string>
+    <string name="classwork_teacher_hint">Tap + to add an assignment, quiz, material, or topic</string>
+    <string name="classwork_no_topic">No topic</string>
+    <string name="content_type_assignment">Assignment</string>
+    <string name="content_type_assignment_desc">Students submit work, get grades and feedback</string>
+    <string name="content_type_quiz">Quiz Assignment</string>
+    <string name="content_type_quiz_desc">Timed quiz with questions and auto-grading</string>
+    <string name="content_type_material">Material</string>
+    <string name="content_type_material_desc">Share resources, files and links — no submission</string>
+    <string name="content_type_topic">Topic</string>
+    <string name="content_type_topic_desc">Create a topic to organise classwork into sections</string>
+
+    <!-- Lessons -->
+    <string name="lessons_no_items">No lessons yet</string>
+    <string name="lessons_teacher_hint">Tap + to create a live or recorded lesson</string>
+    <string name="lessons_live_now">Live Now</string>
+    <string name="lessons_all">All Lessons</string>
+    <string name="lessons_join_now">Join Now</string>
+    <string name="lessons_end">End</string>
+    <string name="lessons_start_live">Start Live Lesson</string>
+    <string name="lessons_upload">Upload Lesson</string>
+    <string name="lessons_live_badge">LIVE</string>
+    <string name="lessons_by">by %s</string>
+    <string name="lessons_create_title">Create Lesson</string>
+    <string name="lessons_lesson_title">Lesson Title</string>
+    <string name="lessons_type">Lesson Type</string>
+    <string name="lessons_type_live">Live</string>
+    <string name="lessons_type_recorded">Recorded</string>
+    <string name="lessons_pick_video">Pick Video</string>
+    <string name="lessons_video_selected">Video selected</string>
+    <string name="lessons_live_info">A live video call will be started. Students can join from the Lessons tab.</string>
+
+    <!-- Live Lesson Screen (in-app video) -->
+    <string name="live_lesson_connecting">Connecting to lesson…</string>
+    <string name="live_lesson_back_confirm">Leave the lesson?</string>
+    <string name="live_lesson_leave">Leave</string>
+    <string name="live_lesson_cancel">Stay</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_empty">No notifications</string>
+    <string name="notifications_type_assignment">Assignment</string>
+    <string name="notifications_type_announcement">Announcement</string>
+    <string name="notifications_type_live">Live Lesson</string>
+    <string name="notifications_just_now">Just now</string>
+    <string name="notifications_minutes_ago">%dm ago</string>
+    <string name="notifications_hours_ago">%dh ago</string>
+    <string name="notifications_days_ago">%dd ago</string>
+
+    <!-- People Tab -->
+    <string name="people_teacher">Teacher</string>
+    <string name="people_students">Students</string>
+    <string name="people_no_students">No students yet</string>
+
+    <!-- Grades -->
+    <string name="grades_by_assignment">By Assignment</string>
+    <string name="grades_by_student">By Student</string>
+    <string name="grades_no_assignments">No assignments to grade</string>
+    <string name="grades_graded">%d/%d graded</string>
+    <string name="grades_points">%d pts</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_ok">OK</string>
+    <string name="common_back">Back</string>
+    <string name="common_create">Create</string>
+    <string name="common_error_generic">Something went wrong. Please try again.</string>
+    <string name="common_loading">Loading…</string>
+    <string name="common_send">Send</string>
+    <string name="common_code">Code: %s</string>
+    <string name="common_students_count">%d students</string>
+    <string name="common_overdue">Overdue</string>
+    <string name="common_due_date">Due %s</string>
+    <string name="common_pts">%d pts</string>
+    <string name="common_no_topic">No topic</string>
+    <string name="common_inside_topic">Inside topic: %s</string>
+    <string name="common_add_to_topic">Add to %s</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_role">Role</string>
+    <string name="profile_save">Save Changes</string>
+
+    <!-- Classroom Creation -->
+    <string name="create_classroom_title">Create Classroom</string>
+    <string name="create_classroom_name">Classroom Name</string>
+    <string name="create_classroom_subject">Subject</string>
+    <string name="create_classroom_button">Create</string>
+
+    <!-- Assignment Creation -->
+    <string name="create_assignment_title">New %s</string>
+    <string name="create_assignment_name">Title</string>
+    <string name="create_assignment_description">Description / Instructions</string>
+    <string name="create_assignment_due_date">Due Date</string>
+    <string name="create_assignment_no_due">No due date</string>
+    <string name="create_assignment_points">Max Points</string>
+    <string name="create_assignment_topic">Topic</string>
+    <string name="create_assignment_grammar">Enable Grammar Check</string>
+    <string name="create_assignment_post">Post</string>
+    <string name="create_assignment_add_attachment">Add File</string>
+    <string name="create_assignment_add_link">Add Link</string>
+
+    <!-- Permissions -->
+    <string name="permission_camera">Camera permission is required for video lessons</string>
+    <string name="permission_audio">Microphone permission is required for audio in lessons</string>
+    <string name="permission_notification">Allow notifications to stay updated on lessons and assignments</string>
+</resources>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">SmartClass</string>
+    <string name="app_tagline">Умное управление классом</string>
+
+    <!-- Language Selection -->
+    <string name="language_selection_title">Выберите язык</string>
+    <string name="language_selection_subtitle">Выберите предпочитаемый язык для продолжения</string>
+    <string name="lang_english">English</string>
+    <string name="lang_uzbek">O\'zbek</string>
+    <string name="lang_russian">Русский</string>
+    <string name="language_continue">Продолжить</string>
+
+    <!-- Auth — Login -->
+    <string name="login_title">Войти</string>
+    <string name="login_email">Электронная почта</string>
+    <string name="login_password">Пароль</string>
+    <string name="login_button">Войти</string>
+    <string name="login_no_account">Нет аккаунта? Зарегистрироваться</string>
+    <string name="login_error_empty">Пожалуйста, введите email и пароль</string>
+
+    <!-- Auth — Register -->
+    <string name="register_title">Создать аккаунт</string>
+    <string name="register_name">Полное имя</string>
+    <string name="register_email">Электронная почта</string>
+    <string name="register_password">Пароль</string>
+    <string name="register_role_teacher">Учитель</string>
+    <string name="register_role_student">Студент</string>
+    <string name="register_button">Создать аккаунт</string>
+    <string name="register_have_account">Уже есть аккаунт? Войти</string>
+
+    <!-- Home -->
+    <string name="home_my_classrooms">Мои классы</string>
+    <string name="home_join_classroom">Войти в класс</string>
+    <string name="home_create_classroom">Создать класс</string>
+    <string name="home_no_classrooms">Классов пока нет</string>
+    <string name="home_no_classrooms_hint_teacher">Нажмите +, чтобы создать первый класс</string>
+    <string name="home_no_classrooms_hint_student">Нажмите «Войти», чтобы ввести код класса</string>
+    <string name="home_sign_out">Выйти</string>
+    <string name="home_notifications">Уведомления</string>
+    <string name="home_tools">Учебные инструменты</string>
+    <string name="home_ai_assistant">ИИ-помощник</string>
+    <string name="home_grammar">Проверка грамматики</string>
+    <string name="home_reading">Чтение</string>
+    <string name="home_speaking">Говорение</string>
+    <string name="home_writing">Письмо</string>
+    <string name="home_leaderboard">Рейтинг</string>
+
+    <!-- Classroom Detail Tabs -->
+    <string name="tab_stream">Лента</string>
+    <string name="tab_classwork">Задания</string>
+    <string name="tab_people">Участники</string>
+    <string name="tab_grades">Оценки</string>
+    <string name="tab_lessons">Уроки</string>
+
+    <!-- Stream -->
+    <string name="stream_post_teacher">Поделитесь чем-нибудь с классом…</string>
+    <string name="stream_post_student">Напишите что-нибудь классу…</string>
+    <string name="stream_post_button">Отправить</string>
+
+    <!-- Classwork -->
+    <string name="classwork_no_items">Заданий пока нет</string>
+    <string name="classwork_teacher_hint">Нажмите +, чтобы добавить задание, тест, материал или тему</string>
+    <string name="classwork_no_topic">Без темы</string>
+    <string name="content_type_assignment">Задание</string>
+    <string name="content_type_assignment_desc">Студенты сдают работу, получают оценки и отзывы</string>
+    <string name="content_type_quiz">Тест</string>
+    <string name="content_type_quiz_desc">Тест с ограничением по времени</string>
+    <string name="content_type_material">Материал</string>
+    <string name="content_type_material_desc">Поделитесь ресурсами, файлами и ссылками</string>
+    <string name="content_type_topic">Тема</string>
+    <string name="content_type_topic_desc">Создайте тему для организации заданий</string>
+
+    <!-- Lessons -->
+    <string name="lessons_no_items">Уроков пока нет</string>
+    <string name="lessons_teacher_hint">Нажмите +, чтобы создать живой или записанный урок</string>
+    <string name="lessons_live_now">Сейчас в эфире</string>
+    <string name="lessons_all">Все уроки</string>
+    <string name="lessons_join_now">Присоединиться</string>
+    <string name="lessons_end">Завершить</string>
+    <string name="lessons_start_live">Начать живой урок</string>
+    <string name="lessons_upload">Загрузить урок</string>
+    <string name="lessons_live_badge">ПРЯМОЙ ЭФИР</string>
+    <string name="lessons_by">от %s</string>
+    <string name="lessons_create_title">Создать урок</string>
+    <string name="lessons_lesson_title">Название урока</string>
+    <string name="lessons_type">Тип урока</string>
+    <string name="lessons_type_live">Живой</string>
+    <string name="lessons_type_recorded">Записанный</string>
+    <string name="lessons_pick_video">Выбрать видео</string>
+    <string name="lessons_video_selected">Видео выбрано</string>
+    <string name="lessons_live_info">Будет запущен живой видеозвонок. Студенты могут присоединиться на вкладке «Уроки».</string>
+
+    <!-- Live Lesson Screen -->
+    <string name="live_lesson_connecting">Подключение к уроку…</string>
+    <string name="live_lesson_back_confirm">Покинуть урок?</string>
+    <string name="live_lesson_leave">Покинуть</string>
+    <string name="live_lesson_cancel">Остаться</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Уведомления</string>
+    <string name="notifications_empty">Нет уведомлений</string>
+    <string name="notifications_type_assignment">Задание</string>
+    <string name="notifications_type_announcement">Объявление</string>
+    <string name="notifications_type_live">Живой урок</string>
+    <string name="notifications_just_now">Только что</string>
+    <string name="notifications_minutes_ago">%d мин. назад</string>
+    <string name="notifications_hours_ago">%d ч. назад</string>
+    <string name="notifications_days_ago">%d дн. назад</string>
+
+    <!-- People Tab -->
+    <string name="people_teacher">Учитель</string>
+    <string name="people_students">Студенты</string>
+    <string name="people_no_students">Студентов пока нет</string>
+
+    <!-- Grades -->
+    <string name="grades_by_assignment">По заданиям</string>
+    <string name="grades_by_student">По студентам</string>
+    <string name="grades_no_assignments">Нет заданий для оценивания</string>
+    <string name="grades_graded">%d/%d оценено</string>
+    <string name="grades_points">%d балл.</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Отмена</string>
+    <string name="common_save">Сохранить</string>
+    <string name="common_ok">ОК</string>
+    <string name="common_back">Назад</string>
+    <string name="common_create">Создать</string>
+    <string name="common_error_generic">Что-то пошло не так. Попробуйте ещё раз.</string>
+    <string name="common_loading">Загрузка…</string>
+    <string name="common_send">Отправить</string>
+    <string name="common_code">Код: %s</string>
+    <string name="common_students_count">%d студентов</string>
+    <string name="common_overdue">Просрочено</string>
+    <string name="common_due_date">Срок: %s</string>
+    <string name="common_pts">%d балл.</string>
+    <string name="common_no_topic">Без темы</string>
+    <string name="common_inside_topic">Тема: %s</string>
+    <string name="common_add_to_topic">Добавить в %s</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_edit">Редактировать профиль</string>
+    <string name="profile_name">Имя</string>
+    <string name="profile_email">Электронная почта</string>
+    <string name="profile_role">Роль</string>
+    <string name="profile_save">Сохранить изменения</string>
+
+    <!-- Classroom Creation -->
+    <string name="create_classroom_title">Создать класс</string>
+    <string name="create_classroom_name">Название класса</string>
+    <string name="create_classroom_subject">Предмет</string>
+    <string name="create_classroom_button">Создать</string>
+
+    <!-- Assignment Creation -->
+    <string name="create_assignment_title">Новый %s</string>
+    <string name="create_assignment_name">Заголовок</string>
+    <string name="create_assignment_description">Описание / Инструкции</string>
+    <string name="create_assignment_due_date">Срок сдачи</string>
+    <string name="create_assignment_no_due">Без срока</string>
+    <string name="create_assignment_points">Максимальный балл</string>
+    <string name="create_assignment_topic">Тема</string>
+    <string name="create_assignment_grammar">Включить проверку грамматики</string>
+    <string name="create_assignment_post">Опубликовать</string>
+    <string name="create_assignment_add_attachment">Добавить файл</string>
+    <string name="create_assignment_add_link">Добавить ссылку</string>
+
+    <!-- Permissions -->
+    <string name="permission_camera">Разрешение камеры необходимо для видеоуроков</string>
+    <string name="permission_audio">Разрешение микрофона необходимо для звука на уроках</string>
+    <string name="permission_notification">Разрешите уведомления, чтобы получать информацию об уроках и заданиях</string>
+</resources>

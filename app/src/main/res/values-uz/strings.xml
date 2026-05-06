@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">SmartClass</string>
+    <string name="app_tagline">Aqlli sinf boshqaruvi</string>
+
+    <!-- Language Selection -->
+    <string name="language_selection_title">Tilni tanlang</string>
+    <string name="language_selection_subtitle">Davom etish uchun tilni tanlang</string>
+    <string name="lang_english">English</string>
+    <string name="lang_uzbek">O\'zbek</string>
+    <string name="lang_russian">Русский</string>
+    <string name="language_continue">Davom etish</string>
+
+    <!-- Auth — Login -->
+    <string name="login_title">Kirish</string>
+    <string name="login_email">Elektron pochta</string>
+    <string name="login_password">Parol</string>
+    <string name="login_button">Kirish</string>
+    <string name="login_no_account">Hisobingiz yo\'qmi? Ro\'yxatdan o\'ting</string>
+    <string name="login_error_empty">Iltimos, elektron pochta va parolni kiriting</string>
+
+    <!-- Auth — Register -->
+    <string name="register_title">Hisob yaratish</string>
+    <string name="register_name">To\'liq ismi</string>
+    <string name="register_email">Elektron pochta</string>
+    <string name="register_password">Parol</string>
+    <string name="register_role_teacher">O\'qituvchi</string>
+    <string name="register_role_student">O\'quvchi</string>
+    <string name="register_button">Hisob yaratish</string>
+    <string name="register_have_account">Hisobingiz bormi? Kiring</string>
+
+    <!-- Home -->
+    <string name="home_my_classrooms">Mening sinflarim</string>
+    <string name="home_join_classroom">Sinfga qo\'shilish</string>
+    <string name="home_create_classroom">Sinf yaratish</string>
+    <string name="home_no_classrooms">Hali sinflar yo\'q</string>
+    <string name="home_no_classrooms_hint_teacher">Birinchi sinf yaratish uchun + tugmasini bosing</string>
+    <string name="home_no_classrooms_hint_student">Sinf kodini kiritish uchun Qo\'shilish tugmasini bosing</string>
+    <string name="home_sign_out">Chiqish</string>
+    <string name="home_notifications">Bildirishnomalar</string>
+    <string name="home_tools">O\'quv vositalar</string>
+    <string name="home_ai_assistant">AI Yordamchi</string>
+    <string name="home_grammar">Grammatika tekshiruvi</string>
+    <string name="home_reading">O\'qish</string>
+    <string name="home_speaking">Gapirish</string>
+    <string name="home_writing">Yozish</string>
+    <string name="home_leaderboard">Reyting</string>
+
+    <!-- Classroom Detail Tabs -->
+    <string name="tab_stream">Lenta</string>
+    <string name="tab_classwork">Darslar</string>
+    <string name="tab_people">Odamlar</string>
+    <string name="tab_grades">Baholar</string>
+    <string name="tab_lessons">Darslar</string>
+
+    <!-- Stream -->
+    <string name="stream_post_teacher">Sinfingiz bilan biror narsa ulashing…</string>
+    <string name="stream_post_student">Sinfingizga biror narsa yozing…</string>
+    <string name="stream_post_button">Yuborish</string>
+
+    <!-- Classwork -->
+    <string name="classwork_no_items">Hali topshiriqlar yo\'q</string>
+    <string name="classwork_teacher_hint">Topshiriq, test, material yoki mavzu qo\'shish uchun + bosing</string>
+    <string name="classwork_no_topic">Mavzusiz</string>
+    <string name="content_type_assignment">Topshiriq</string>
+    <string name="content_type_assignment_desc">O\'quvchilar ish topshiradi, baho va fikr oladi</string>
+    <string name="content_type_quiz">Test topshirig\'i</string>
+    <string name="content_type_quiz_desc">Vaqt chegaralangan test</string>
+    <string name="content_type_material">Material</string>
+    <string name="content_type_material_desc">Manbalar, fayllar va havolalar ulashing</string>
+    <string name="content_type_topic">Mavzu</string>
+    <string name="content_type_topic_desc">Topshiriqlarni tartiblash uchun mavzu yarating</string>
+
+    <!-- Lessons -->
+    <string name="lessons_no_items">Hali darslar yo\'q</string>
+    <string name="lessons_teacher_hint">Jonli yoki yozib olingan dars yaratish uchun + bosing</string>
+    <string name="lessons_live_now">Hozir jonli</string>
+    <string name="lessons_all">Barcha darslar</string>
+    <string name="lessons_join_now">Qo\'shilish</string>
+    <string name="lessons_end">Tugatish</string>
+    <string name="lessons_start_live">Jonli dars boshlash</string>
+    <string name="lessons_upload">Darsni yuklash</string>
+    <string name="lessons_live_badge">JONLI</string>
+    <string name="lessons_by">%s tomonidan</string>
+    <string name="lessons_create_title">Dars yaratish</string>
+    <string name="lessons_lesson_title">Dars nomi</string>
+    <string name="lessons_type">Dars turi</string>
+    <string name="lessons_type_live">Jonli</string>
+    <string name="lessons_type_recorded">Yozib olingan</string>
+    <string name="lessons_pick_video">Video tanlash</string>
+    <string name="lessons_video_selected">Video tanlandi</string>
+    <string name="lessons_live_info">Jonli video qo\'ng\'iroq boshlanadi. O\'quvchilar Darslar bo\'limidan qo\'shila olishadi.</string>
+
+    <!-- Live Lesson Screen -->
+    <string name="live_lesson_connecting">Darsga ulanmoqda…</string>
+    <string name="live_lesson_back_confirm">Darsdan chiqasizmi?</string>
+    <string name="live_lesson_leave">Chiqish</string>
+    <string name="live_lesson_cancel">Qolish</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Bildirishnomalar</string>
+    <string name="notifications_empty">Bildirishnomalar yo\'q</string>
+    <string name="notifications_type_assignment">Topshiriq</string>
+    <string name="notifications_type_announcement">E\'lon</string>
+    <string name="notifications_type_live">Jonli dars</string>
+    <string name="notifications_just_now">Hozirgina</string>
+    <string name="notifications_minutes_ago">%d daqiqa oldin</string>
+    <string name="notifications_hours_ago">%d soat oldin</string>
+    <string name="notifications_days_ago">%d kun oldin</string>
+
+    <!-- People Tab -->
+    <string name="people_teacher">O\'qituvchi</string>
+    <string name="people_students">O\'quvchilar</string>
+    <string name="people_no_students">Hali o\'quvchilar yo\'q</string>
+
+    <!-- Grades -->
+    <string name="grades_by_assignment">Topshiriq bo\'yicha</string>
+    <string name="grades_by_student">O\'quvchi bo\'yicha</string>
+    <string name="grades_no_assignments">Baholanadigan topshiriqlar yo\'q</string>
+    <string name="grades_graded">%d/%d baholangan</string>
+    <string name="grades_points">%d ball</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Bekor qilish</string>
+    <string name="common_save">Saqlash</string>
+    <string name="common_ok">OK</string>
+    <string name="common_back">Orqaga</string>
+    <string name="common_create">Yaratish</string>
+    <string name="common_error_generic">Xatolik yuz berdi. Qayta urinib ko\'ring.</string>
+    <string name="common_loading">Yuklanmoqda…</string>
+    <string name="common_send">Yuborish</string>
+    <string name="common_code">Kod: %s</string>
+    <string name="common_students_count">%d o\'quvchi</string>
+    <string name="common_overdue">Muddati o\'tgan</string>
+    <string name="common_due_date">Muddat: %s</string>
+    <string name="common_pts">%d ball</string>
+    <string name="common_no_topic">Mavzusiz</string>
+    <string name="common_inside_topic">Mavzu: %s</string>
+    <string name="common_add_to_topic">%s ga qo\'shish</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_edit">Profilni tahrirlash</string>
+    <string name="profile_name">Ism</string>
+    <string name="profile_email">Elektron pochta</string>
+    <string name="profile_role">Rol</string>
+    <string name="profile_save">O\'zgarishlarni saqlash</string>
+
+    <!-- Classroom Creation -->
+    <string name="create_classroom_title">Sinf yaratish</string>
+    <string name="create_classroom_name">Sinf nomi</string>
+    <string name="create_classroom_subject">Fan</string>
+    <string name="create_classroom_button">Yaratish</string>
+
+    <!-- Assignment Creation -->
+    <string name="create_assignment_title">Yangi %s</string>
+    <string name="create_assignment_name">Sarlavha</string>
+    <string name="create_assignment_description">Tavsif / Ko\'rsatmalar</string>
+    <string name="create_assignment_due_date">Topshirish muddati</string>
+    <string name="create_assignment_no_due">Muddat yo\'q</string>
+    <string name="create_assignment_points">Maksimal ball</string>
+    <string name="create_assignment_topic">Mavzu</string>
+    <string name="create_assignment_grammar">Grammatika tekshiruvini yoqish</string>
+    <string name="create_assignment_post">Joylashtirish</string>
+    <string name="create_assignment_add_attachment">Fayl qo\'shish</string>
+    <string name="create_assignment_add_link">Havola qo\'shish</string>
+
+    <!-- Permissions -->
+    <string name="permission_camera">Video darslar uchun kamera ruxsati talab qilinadi</string>
+    <string name="permission_audio">Darslarda ovoz uchun mikrofon ruxsati talab qilinadi</string>
+    <string name="permission_notification">Dars va topshiriqlar haqida xabardor bo\'lish uchun bildirishnomaga ruxsat bering</string>
+</resources>

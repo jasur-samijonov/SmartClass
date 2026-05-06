@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!--SC_CONFIG_PLACEHOLDER-->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #1a1a1a; height: 100vh; width: 100vw;
+            overflow: hidden; font-family: -apple-system, Roboto, sans-serif; color: #fff;
+        }
+
+        /*
+         * IMPORTANT — use position:fixed (NOT absolute) for both video elements.
+         * position:absolute has a known Android WebView rendering bug where video
+         * frames are never composited to the screen (element stays black).
+         * position:fixed bypasses this bug by always compositing to the viewport.
+         *
+         * Zoom-style 1v1 layout:
+         *   #main-video  = full-screen (teacher's stream for student, remote for teacher)
+         *   #pip-video    = small corner PiP (own camera)
+         */
+        #main-video {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; background: #242424;
+            z-index: 1;
+        }
+        #pip-video {
+            position: fixed; top: 80px; right: 12px;
+            width: 110px; height: 146px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: #333;
+            z-index: 20;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        /* Name label on PiP */
+        #pip-label {
+            position: fixed; top: 230px; right: 12px;
+            width: 110px; text-align: center;
+            font-size: 10px; color: rgba(255,255,255,0.8);
+            z-index: 21;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+        }
+        /* Name label on main video */
+        #main-label {
+            position: fixed; bottom: 100px; left: 16px;
+            background: rgba(0,0,0,0.5); padding: 4px 12px;
+            border-radius: 8px; font-size: 13px;
+            color: rgba(255,255,255,0.9); z-index: 25;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            display: none;
+        }
+
+        /* Tap-to-play overlay */
+        #tap-hint {
+            display: none;
+            position: fixed; inset: 0; z-index: 50;
+            background: rgba(0,0,0,0.75);
+            flex-direction: column;
+            align-items: center; justify-content: center; gap: 14px;
+        }
+        #tap-hint .label { font-size: 18px; opacity: 0.9; }
+
+        /* Status overlay — shown only during setup/errors */
+        #status-overlay {
+            position: fixed; inset: 0; z-index: 10;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: rgba(26,26,26,0.95); gap: 14px;
+        }
+        #status-icon { font-size: 52px; }
+        #status-text {
+            font-size: 15px; opacity: 0.9;
+            text-align: center; padding: 0 36px; line-height: 1.6;
+        }
+        #retry-btn {
+            display: none; margin-top: 8px; padding: 10px 28px;
+            border-radius: 24px; border: none; background: #2D8CFF;
+            color: #fff; font-size: 15px; cursor: pointer;
+        }
+        #countdown  { font-size: 13px; opacity: 0.6; margin-top: 4px; }
+        #debug-info { font-size: 11px; opacity: 0.45; text-align: center; padding: 0 24px; }
+
+        /* Controls bar — Zoom-style bottom bar */
+        #controls {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            display: flex; justify-content: center; align-items: center;
+            gap: 20px; z-index: 30;
+            padding: 16px 0 28px 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        }
+        .ctrl-btn {
+            width: 52px; height: 52px; border-radius: 50%; border: none;
+            font-size: 22px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .ctrl-btn:active { transform: scale(0.9); }
+        .ctrl-btn.on  { background: rgba(255,255,255,0.18); }
+        .ctrl-btn.off { background: rgba(220,30,30,0.85); }
+
+        /* Role / status badge — Zoom-style top-left */
+        #role-badge {
+            position: fixed; top: 10px; left: 12px;
+            background: rgba(0,0,0,0.5); padding: 4px 12px;
+            border-radius: 8px; font-size: 12px; opacity: 0.85; z-index: 30;
+            white-space: nowrap;
+        }
+
+        /* "Waiting" banner — small, non-blocking */
+        #waiting-banner {
+            display: none;
+            position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.6); padding: 8px 20px;
+            border-radius: 24px; font-size: 13px; opacity: 0.9; z-index: 30;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Both muted via HTML attribute = Android WebView autoplay guarantee.
+     remoteVid.muted = false ONLY when remote stream arrives. -->
+<video id="main-video" autoplay playsinline muted></video>
+<video id="pip-video"   autoplay playsinline muted></video>
+<div id="pip-label">You</div>
+<div id="main-label"></div>
+
+<div id="tap-hint" onclick="unblockPlayback()">
+    <div class="label">&#9654; Tap to start video</div>
+</div>
+
+<div id="role-badge">...</div>
+<div id="waiting-banner">Waiting for students...</div>
+
+<div id="status-overlay">
+    <div id="status-icon">&#128225;</div>
+    <div id="status-text">Starting camera...</div>
+    <div id="countdown"></div>
+    <button id="retry-btn" onclick="manualRetry()">Retry Now</button>
+    <div id="debug-info"></div>
+</div>
+
+<div id="controls">
+    <button class="ctrl-btn on" id="btn-mic" onclick="toggleMic()">&#127908;</button>
+    <button class="ctrl-btn on" id="btn-cam" onclick="toggleCam()">&#127909;</button>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ── Config injected by Android (Kotlin) ─────────────────────────────── */
+var cfg       = window.SC_CONFIG || {};
+var ROOM_ID   = (cfg.roomId   || "smartclass-default").replace(/[^a-zA-Z0-9_\-]/g, "-");
+var IS_HOST   = !!cfg.isHost;
+var USER_NAME = cfg.userName || "User";
+var USER_ID   = cfg.userId   || ("u" + Date.now());
+
+function djb2(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) { h = ((h << 5) + h) ^ str.charCodeAt(i); }
+    return (h >>> 0).toString(36);
+}
+
+var HOST_PEER_ID = cfg.hostPeerId || ("sch-" + djb2(ROOM_ID));
+var MY_PEER_ID   = IS_HOST ? HOST_PEER_ID
+                           : ("scs-" + djb2(USER_ID + Date.now()));
+
+/* ── DOM refs ────────────────────────────────────────────────────────── */
+var mainVid        = document.getElementById("main-video");
+var pipVid         = document.getElementById("pip-video");
+var pipLabel       = document.getElementById("pip-label");
+var mainLabel      = document.getElementById("main-label");
+var tapHint        = document.getElementById("tap-hint");
+var statusOverlay  = document.getElementById("status-overlay");
+var statusIcon     = document.getElementById("status-icon");
+var statusText     = document.getElementById("status-text");
+var countdownEl    = document.getElementById("countdown");
+var retryBtn       = document.getElementById("retry-btn");
+var debugInfo      = document.getElementById("debug-info");
+var roleBadge      = document.getElementById("role-badge");
+var waitingBanner  = document.getElementById("waiting-banner");
+
+/* Aliases for backward compat with stream logic */
+var remoteVid = mainVid;
+var localVid  = pipVid;
+
+roleBadge.textContent = IS_HOST
+    ? (USER_NAME + " \u2022 Teacher")
+    : (USER_NAME);
+
+pipLabel.textContent = "You";
+
+/* ── State ───────────────────────────────────────────────────────────── */
+var localStream   = null;
+var remoteStream  = null;   /* global ref prevents GC */
+var peer          = null;
+var activeCall    = null;
+var micOn         = true;
+var camOn         = true;
+var retryTimer    = null;
+var countdownInt  = null;
+var retrySeconds  = 0;
+var streamAttached = false; /* guard against duplicate onRemoteStream calls */
+
+/* ── SDP: prefer H.264 for Android WebView hardware decoder ─────────── */
+function preferH264(sdp) {
+    try {
+        var lines = sdp.split("\r\n");
+        var pt = null;
+        var i, m;
+        for (i = 0; i < lines.length; i++) {
+            m = lines[i].match(/^a=rtpmap:(\d+) H264\//i);
+            if (m) { pt = m[1]; break; }
+        }
+        if (!pt) return sdp;
+        for (i = 0; i < lines.length; i++) {
+            if (lines[i].indexOf("m=video") === 0) {
+                var parts  = lines[i].split(" ");
+                var codecs = parts.slice(3);
+                var idx    = codecs.indexOf(pt);
+                if (idx > 0) {
+                    codecs.splice(idx, 1);
+                    codecs.unshift(pt);
+                    lines[i] = parts.slice(0, 3).join(" ") + " " + codecs.join(" ");
+                }
+                break;
+            }
+        }
+        return lines.join("\r\n");
+    } catch (e) { return sdp; }
+}
+
+/* ── Autoplay helpers ────────────────────────────────────────────────── */
+function tryPlay(el, label) {
+    if (!el.srcObject) return;
+    try {
+        var p = el.play();
+        if (p && typeof p.catch === "function") {
+            p.catch(function (e) {
+                console.warn("play() rejected (" + label + "):", e.name);
+                /* Only show tap hint for user-gesture-required errors */
+                if (e.name === "NotAllowedError") {
+                    tapHint.style.display = "flex";
+                }
+            });
+        }
+    } catch (e) {
+        console.warn("play() threw (" + label + "):", e);
+    }
+}
+function unblockPlayback() {
+    tapHint.style.display = "none";
+    tryPlay(localVid,  "manual");
+    tryPlay(remoteVid, "manual");
+}
+function tryPlayAll() {
+    tryPlay(localVid,  "native");
+    tryPlay(remoteVid, "native");
+}
+window.unblockPlayback = unblockPlayback;
+window.tryPlayAll      = tryPlayAll;
+document.addEventListener("click", function () {
+    tryPlay(localVid, "click"); tryPlay(remoteVid, "click");
+}, false);
+
+/* ── Status helpers ──────────────────────────────────────────────────── */
+function setStatus(icon, text, showRetry, dbg) {
+    statusIcon.textContent   = icon;
+    statusText.textContent   = text;
+    retryBtn.style.display   = showRetry ? "block" : "none";
+    countdownEl.textContent  = "";
+    debugInfo.textContent    = dbg || "";
+    statusOverlay.style.display = "flex";
+    clearCountdown();
+}
+function hideStatus() {
+    statusOverlay.style.display = "none";
+    clearCountdown();
+}
+function clearCountdown() {
+    clearInterval(countdownInt);
+    clearTimeout(retryTimer);
+    countdownEl.textContent = "";
+}
+function scheduleRetry(secs, icon, msg, dbg) {
+    clearCountdown();
+    retrySeconds = secs;
+    statusIcon.textContent = icon;
+    statusText.textContent = msg;
+    debugInfo.textContent  = dbg || "";
+    retryBtn.style.display = "block";
+    statusOverlay.style.display = "flex";
+    countdownInt = setInterval(function () {
+        retrySeconds--;
+        countdownEl.textContent = retrySeconds > 0
+            ? ("Retrying in " + retrySeconds + "s...") : "";
+        if (retrySeconds <= 0) clearInterval(countdownInt);
+    }, 1000);
+    retryTimer = setTimeout(function () { doConnect(); }, secs * 1000);
+}
+function manualRetry() { clearCountdown(); doConnect(); }
+window.manualRetry = manualRetry;
+
+/* ── Controls ────────────────────────────────────────────────────────── */
+function toggleMic() {
+    micOn = !micOn;
+    if (localStream) localStream.getAudioTracks()
+        .forEach(function (t) { t.enabled = micOn; });
+    var b = document.getElementById("btn-mic");
+    b.className = "ctrl-btn " + (micOn ? "on" : "off");
+    b.textContent = micOn ? "\uD83C\uDFA4" : "\uD83D\uDD07";
+}
+function toggleCam() {
+    camOn = !camOn;
+    if (localStream) localStream.getVideoTracks()
+        .forEach(function (t) { t.enabled = camOn; });
+    var b = document.getElementById("btn-cam");
+    b.className = "ctrl-btn " + (camOn ? "on" : "off");
+    b.textContent = camOn ? "\uD83C\uDFA5" : "\uD83D\uDEAB";
+}
+window.toggleMic = toggleMic;
+window.toggleCam = toggleCam;
+
+/* ── ICE / DTLS monitor with ICE restart ─────────────────────────────
+   IMPORTANT: use addEventListener (NOT pc.onXxx =) to avoid overwriting
+   PeerJS's internal handlers. PeerJS uses ontrack internally to
+   construct the remote MediaStream and emit the "stream" event.
+   Overwriting pc.ontrack breaks one-way media flow.                     */
+function monitorCall(call) {
+    var tries = 0;
+    var poll = setInterval(function () {
+        tries++;
+        var pc = call.peerConnection;
+        if (!pc) { if (tries > 25) clearInterval(poll); return; }
+        clearInterval(poll);
+
+        pc.addEventListener("iceconnectionstatechange", function () {
+            var s = pc.iceConnectionState;
+            console.log("[ICE]", s);
+            if (s === "connected" || s === "completed") {
+                hideStatus();
+                tryPlay(remoteVid, "ice-connected");
+            } else if (s === "failed") {
+                console.warn("[ICE] attempting ICE restart");
+                try { pc.restartIce(); } catch (e) {
+                    console.warn("[ICE] restart not supported:", e);
+                    scheduleRetry(5, "!", "Connection failed. Retrying...", "ICE=failed");
+                }
+            } else if (s === "disconnected") {
+                setTimeout(function () {
+                    if (pc.iceConnectionState === "disconnected") {
+                        console.warn("[ICE] still disconnected after 5s");
+                        try { pc.restartIce(); } catch (e) {
+                            scheduleRetry(8, "~", "Reconnecting...", "ICE=disconnected");
+                        }
+                    }
+                }, 5000);
+            }
+        });
+
+        pc.addEventListener("connectionstatechange", function () {
+            console.log("[DTLS]", pc.connectionState);
+            if (pc.connectionState === "failed") {
+                scheduleRetry(5, "!", "Connection failed. Retrying...", "DTLS=failed");
+            }
+        });
+
+        /* DO NOT set pc.ontrack — PeerJS uses it internally.
+           Use addEventListener as a fallback only if PeerJS stream event
+           doesn't fire within 5 seconds. */
+        pc.addEventListener("track", function (ev) {
+            console.log("[PC.track] kind=" + ev.track.kind + " streams=" + ev.streams.length);
+            /* Give PeerJS 2s to fire its own "stream" event first */
+            setTimeout(function () {
+                if (!streamAttached && ev.streams && ev.streams[0]) {
+                    console.log("[PC.track] PeerJS stream event did not fire, using direct track");
+                    onRemoteStream(ev.streams[0]);
+                }
+            }, 2000);
+        });
+    }, 200);
+}
+
+/* ── Gentle video keepalive ──────────────────────────────────────────
+   Instead of detaching/reattaching srcObject (which kills the stream),
+   we only call play() if the video appears paused or frozen.
+   NEVER call .load() on a live MediaStream — it destroys the stream.
+   NEVER set srcObject = null and back — readyState drops to 0.         */
+var keepaliveId = null;
+
+function startKeepalive() {
+    stopKeepalive();
+    keepaliveId = setInterval(function () {
+        if (!remoteVid.srcObject) return;
+
+        /* Check if video tracks are still alive */
+        var tracks = remoteVid.srcObject.getVideoTracks();
+        if (tracks.length === 0 || tracks[0].readyState === "ended") {
+            console.warn("[Keepalive] video track ended");
+            return;
+        }
+
+        /* If paused, nudge play — but do NOT fight aggressively */
+        if (remoteVid.paused) {
+            console.log("[Keepalive] nudge play (paused)");
+            tryPlay(remoteVid, "keepalive");
+        }
+    }, 3000);
+}
+function stopKeepalive() {
+    clearInterval(keepaliveId);
+    keepaliveId = null;
+}
+
+/* ── Remote stream handler ───────────────────────────────────────────── */
+function onRemoteStream(stream) {
+    /* Guard: PeerJS can fire 'stream' multiple times + our ontrack handler.
+       Only attach the stream ONCE. If it's the same stream, skip. */
+    if (streamAttached && remoteVid.srcObject === stream) {
+        console.log("[Stream] duplicate, skipping");
+        return;
+    }
+
+    var vt = stream.getVideoTracks();
+    var at = stream.getAudioTracks();
+    console.log("[Stream] attaching video=" + vt.length + " audio=" + at.length);
+
+    /* Store globally to prevent garbage collection */
+    remoteStream   = stream;
+    streamAttached = true;
+
+    waitingBanner.style.display = "none";
+
+    /* Show name label on main video */
+    if (IS_HOST) {
+        mainLabel.textContent = "Student";
+    } else {
+        mainLabel.textContent = "Teacher";
+    }
+    mainLabel.style.display = "block";
+
+    /* Unmute to hear the other party */
+    remoteVid.muted     = false;
+    remoteVid.srcObject = stream;
+    tryPlay(remoteVid, "on-stream");
+
+    /* Monitor track lifecycle */
+    vt.forEach(function (track) {
+        track.onended = function () {
+            console.warn("[Track] video ended");
+            stopKeepalive();
+        };
+    });
+
+    stream.onaddtrack = function (e) {
+        console.log("[Stream] track added:", e.track.kind);
+        tryPlay(remoteVid, "addtrack");
+    };
+
+    remoteVid.onloadedmetadata = function () {
+        console.log("[Video] " + remoteVid.videoWidth + "x" + remoteVid.videoHeight);
+        tryPlay(remoteVid, "metadata");
+        hideStatus();
+    };
+
+    /* Start gentle keepalive — only nudges play(), never detaches stream */
+    startKeepalive();
+
+    /* Health check at 3s — just informational, no destructive actions */
+    setTimeout(function () {
+        if (!remoteVid.srcObject) return;
+        var ct = remoteVid.currentTime;
+        var w  = remoteVid.videoWidth;
+        console.log("[Health 3s] paused=" + remoteVid.paused
+            + " ct=" + ct.toFixed(2) + " " + w + "x" + remoteVid.videoHeight
+            + " rs=" + remoteVid.readyState);
+        if (ct > 0 && w > 0) {
+            hideStatus();
+        } else if (remoteVid.paused) {
+            hideStatus();
+            tapHint.style.display = "flex";
+        } else {
+            hideStatus();
+        }
+    }, 3000);
+}
+
+/* ── Cleanup remote state ────────────────────────────────────────────── */
+function clearRemote() {
+    stopKeepalive();
+    streamAttached      = false;
+    remoteStream        = null;
+    remoteVid.srcObject = null;
+    remoteVid.muted     = true;
+    mainLabel.style.display = "none";
+}
+
+/* ── Student: dial teacher ───────────────────────────────────────────── */
+function doConnect() {
+    if (!peer || peer.destroyed) { startPeer(); return; }
+    clearCountdown();
+    setStatus("~", "Connecting to teacher...", false);
+    activeCall = peer.call(HOST_PEER_ID, localStream, { sdpTransform: preferH264 });
+    if (!activeCall) {
+        scheduleRetry(6, "~", "Teacher not online yet. Waiting...");
+        return;
+    }
+    monitorCall(activeCall);
+    activeCall.on("stream", onRemoteStream);
+    activeCall.on("close",  function () {
+        clearRemote();
+        scheduleRetry(8, "~", "Teacher disconnected. Reconnecting...");
+    });
+    activeCall.on("error", function (err) {
+        console.error("[Call]", err);
+        scheduleRetry(6, "!", "Connection issue. Retrying...");
+    });
+}
+
+/* ── ICE servers ─────────────────────────────────────────────────────── */
+var ICE_SERVERS = [
+    { urls: "stun:stun.l.google.com:19302"  },
+    { urls: "stun:stun1.l.google.com:19302" },
+    { urls: "stun:stun2.l.google.com:19302" },
+    { urls: "stun:stun.cloudflare.com:3478" },
+    {
+        urls: ["turn:openrelay.metered.ca:80", "turn:openrelay.metered.ca:443"],
+        username: "openrelayproject", credential: "openrelayproject"
+    },
+    {
+        urls: ["turn:openrelay.metered.ca:443?transport=tcp",
+               "turn:openrelay.metered.ca:80?transport=tcp"],
+        username: "openrelayproject", credential: "openrelayproject"
+    }
+];
+
+/* ── PeerJS ──────────────────────────────────────────────────────────── */
+function startPeer() {
+    if (peer && !peer.destroyed) { peer.destroy(); }
+    peer = new Peer(MY_PEER_ID, {
+        debug: 2,
+        config: {
+            iceServers: ICE_SERVERS,
+            iceCandidatePoolSize: 10,
+            iceTransportPolicy: "all",
+            bundlePolicy: "max-bundle",
+            rtcpMuxPolicy: "require"
+        }
+    });
+
+    peer.on("open", function (id) {
+        console.log("[Peer] open id=" + id + " isHost=" + IS_HOST);
+        if (IS_HOST) {
+            hideStatus();
+            waitingBanner.style.display = "block";
+            roleBadge.textContent = USER_NAME + " \u2022 Teacher";
+
+            peer.on("call", function (call) {
+                console.log("[Peer] incoming call from " + call.peer);
+                waitingBanner.style.display = "none";
+                roleBadge.textContent = USER_NAME + " \u2022 Teacher \u2022 \uD83D\uDD34 Live";
+
+                /* If there was a previous call, clean up */
+                if (activeCall && activeCall !== call) {
+                    try { activeCall.close(); } catch (e) {}
+                }
+                activeCall     = call;
+                streamAttached = false;  /* allow new stream attachment */
+
+                /* IMPORTANT: use global localStream (not closure parameter)
+                   to ensure we always send the current active stream */
+                call.answer(localStream, { sdpTransform: preferH264 });
+                monitorCall(call);
+                call.on("stream", onRemoteStream);
+                call.on("close",  function () {
+                    clearRemote();
+                    waitingBanner.style.display = "block";
+                    roleBadge.textContent = USER_NAME + " \u2022 Teacher";
+                });
+                call.on("error", function (e) { console.error("[Call]", e); });
+            });
+        } else {
+            doConnect();
+        }
+    });
+
+    peer.on("error", function (err) {
+        console.error("[Peer] error=" + err.type, err.message || "");
+        if (err.type === "peer-unavailable") {
+            scheduleRetry(6, "~", "Teacher not online yet. Waiting...", "peer-unavailable");
+        } else if (err.type === "unavailable-id") {
+            if (!IS_HOST) { MY_PEER_ID = "scs-" + djb2(USER_ID + Date.now()); }
+            scheduleRetry(4, "~", "Reconnecting...", "unavailable-id");
+        } else if (err.type === "network" || err.type === "server-error") {
+            scheduleRetry(8, "!", "Network error. Retrying...", err.type);
+        } else {
+            scheduleRetry(8, "!", err.type + ": " + (err.message || ""), err.type);
+        }
+    });
+
+    peer.on("disconnected", function () {
+        console.warn("[Peer] signaling disconnected");
+        if (!peer.destroyed) {
+            /* Don't show scary overlay — the media stream continues via ICE.
+               Just quietly try to reconnect the signaling channel. */
+            peer.reconnect();
+        }
+    });
+}
+
+/* ── Camera ──────────────────────────────────────────────────────────── */
+function stopExistingStream() {
+    if (localStream) {
+        localStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+        localStream = null;
+    }
+}
+
+function startCamera(attempt) {
+    attempt = attempt || 0;
+    stopExistingStream();
+    setStatus("~", "Starting camera...", false);
+
+    var done = false;
+    var gumTimeout = setTimeout(function () {
+        if (!done) {
+            setStatus("X", "Camera timed out.\nClose other camera apps, then tap Retry.", true,
+                "getUserMedia hung 10s");
+        }
+    }, 10000);
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        clearTimeout(gumTimeout);
+        setStatus("X", "Camera not supported. Please update Android System WebView.", true,
+            "navigator.mediaDevices unavailable");
+        return;
+    }
+
+    navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24, max: 30 } },
+            audio: true
+        })
+        .then(function (stream) {
+            done = true;
+            clearTimeout(gumTimeout);
+            localStream = stream;
+            localVid.srcObject = stream;
+            tryPlay(localVid, "local-start");
+            startPeer();
+        })
+        .catch(function (err) {
+            done = true;
+            clearTimeout(gumTimeout);
+            console.error("[Camera] attempt=" + attempt, err.name, err.message);
+            if (attempt < 3) {
+                setTimeout(function () { startCamera(attempt + 1); }, 1200);
+            } else {
+                setStatus("X", "Camera / mic error:\n" + err.message
+                    + "\n\nGrant permissions and tap Retry.", true);
+            }
+        });
+}
+
+window.addEventListener("pagehide", function () {
+    stopKeepalive(); stopExistingStream();
+});
+window.addEventListener("beforeunload", function () {
+    stopKeepalive(); stopExistingStream();
+    if (peer && !peer.destroyed) { peer.destroy(); }
+});
+
+/* ── Boot ─────────────────────────────────────────────────────────────── */
+startCamera(0);
+
+})();
+</script>
+</body>
+</html>
